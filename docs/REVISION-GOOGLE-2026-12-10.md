@@ -54,6 +54,7 @@ sigue devolviendo **solo la portada**. Acciones manuales: ninguna.
 - **Cuánto explica:** no todo. La caída empezó en octubre, antes del fallo. Sí le quitó a Google la
   lista de lo que debía visitar durante las semanas en que estábamos cambiando el sitio, y por eso
   no podía ver con orden qué notas salieron del índice y cuáles son las buenas.
+- **Publicado y comprobado en vivo** el 10 de diciembre: el mapa se lee entero, 701 direcciones.
 - El mapa de noticias estaba bien (14 direcciones, leído el 4 dic).
 
 ## 4. Comprobado en vivo
