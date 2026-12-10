@@ -5,6 +5,7 @@ import { listForSitemap } from "@/lib/queries";
 import { isSectionId, SECTIONS } from "@/lib/sections";
 import { medioUrl } from "@/lib/seo";
 import { getBaseUrl } from "@/lib/site";
+import { escaparMapa } from "@/lib/sitemap-xml";
 import { aboutPath, absoluteUrl, articlePath, homePath, sectionPath, staticPath } from "@/lib/urls";
 
 export const dynamic = "force-dynamic";
@@ -133,7 +134,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
         alternates: { languages },
         // LA IMAGEN VA EN EL SITEMAP. Sin esto Google no tiene por dónde encontrarla, y por eso
         // buscar «losupe» en Google Imágenes no devolvía ni una foto nuestra (24 ago 2026).
-        ...(entry.image ? { images: [absoluteUrl(base, entry.image)] } : {}),
+        ...(entry.image ? { images: [medioUrl(base, entry.image)] } : {}),
         // Y EL VIDEO TAMBIÉN. Mismo motivo que la imagen, comprobado el 10 nov 2026: Search Console
         // decía «vídeos descubiertos: 0» en los dos mapas y «0 vídeos indexados», porque el video no
         // se declaraba en ninguna parte. Sin miniatura no se puede declarar: Google la exige.
@@ -162,5 +163,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       });
     }
   }
-  return entries;
+  // Next no escapa nada: sin esto un `&` rompe el mapa entero (candado 75).
+  return escaparMapa(entries);
 }

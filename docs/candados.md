@@ -2634,3 +2634,15 @@ UTC del 26 nov 2026, todas con `Gemini no devolvió texto (PROHIBITED_CONTENT)` 
 **Cómo se comprueba.** `tests/unit/candado-71-72-73-plan-google.test.ts` (SQLite real con el esquema entero), más `mesa.test.ts`, `franjas.test.ts` y `candado-68-tema-rechazado.test.ts`, reescritos para la escaleta nueva. **Rojo comprobado** nueve veces: con el relleno encendido, sin el `UPDATE` de las efemérides, sin la columna `error`, con un turno de curiosidades de vuelta, sin bajar el cupo, contando un enlace propio como fuente, sin la excepción de las tres que sí rinden, con el mapa sin filtro y con las secciones de reserva por encima de Delivery. En vivo: el mapa del sitio no trae notas de curiosidades, una nota marcada responde 200 con `noindex`, y `/__health` sigue sano.
 
 **Qué NO tocar.** No volver a encender `RELLENO_ENCENDIDO` ni a añadir una franja `propia`. No subir el cupo de cuatro sin una medición de Search Console que lo justifique. No borrar las notas marcadas: el enlace se mantiene. No quitar el filtro `noindex = 0` de los mapas. **Volver a medir el 10 de diciembre de 2026** (tarea programada «losupe-medicion-google-10-dic»): la cifra que tiene que dejar de caer es una sola, las páginas indexadas (63 el 26 nov).
+
+## 75. El mapa del sitio salía roto y Google no leía ni una dirección (10 dic 2026)
+
+**Qué se rompió.** Search Console: `sitemap.xml` con 1 error y 0 páginas descubiertas.
+
+**Causa real.** Next escribe el mapa pegando los textos sin escapar. Las miniaturas de video de Pexels llevan `&`, así que desde que los videos se declaran en el mapa (10 nov) el archivo no era XML válido. Las pruebas miraban los datos, nunca el archivo que sale.
+
+**Qué se hizo.** `src/lib/sitemap-xml.ts` (`escaparMapa`) escapa todos los textos y direcciones antes de que Next los escriba. De paso, las imágenes con dirección completa ya no salen con nuestro dominio pegado delante (`medioUrl`).
+
+**Cómo se comprueba.** `tests/unit/candado-75-mapa-valido.test.ts` genera el mapa con el serializador real de Next y lo lee con un lector de XML (comprobado en rojo antes del arreglo). En vivo: `curl -s https://losupe.com/sitemap.xml | xmllint --noout -` no imprime nada.
+
+**Qué NO tocar.** No devolver las entradas del mapa sin pasar por `escaparMapa`. Al actualizar Next, correr esta prueba: si Next empezara a escapar solo, saldría escapado dos veces y la prueba lo dice.
