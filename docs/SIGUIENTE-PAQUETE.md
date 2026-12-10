@@ -4,6 +4,12 @@
 > Los puntos 0, 1 y 2 quedaron hechos ese mismo día. **Lo que queda vivo es el punto 4**: el plan de
 > Google del 26 de noviembre, que es ahora lo más importante del proyecto.
 
+## Medición del 10 de diciembre de 2026 — HECHA
+
+Indexadas: 63 → **55** (casi se frenó, no del todo). Se halló y arregló el mapa del sitio roto
+(candado 75). Informe: [`REVISION-GOOGLE-2026-12-10.md`](REVISION-GOOGLE-2026-12-10.md).
+**Lo siguiente:** medir de nuevo el 24 de diciembre.
+
 ## 0. Quitar la sección «Desde Windoce» del sitio — HECHO el 26 nov 2026 (candado 66)
 
 Hecho, y más: también salió la lista de productos de la política editorial, el patrocinador de los
@@ -91,7 +97,7 @@ repartidores, de pedidos ni de restaurantes.
 
 ## 4. El plan de Google del 26 de noviembre — HECHO el 26 nov 2026 (candados 71 a 74)
 
-Hecho entero: relleno apagado en código, cuatro notas al día todas de actualidad con fuente enlazada (dos de Delivery), el relleno viejo fuera de los mapas y con `noindex` sin borrar nada, y la nueva medición programada para el 10 de diciembre. Ver `docs/candados.md`, candados 71 a 74. Lo que sigue vivo es solo esa medición.
+Hecho entero: relleno apagado en código, cuatro notas al día todas de actualidad con fuente enlazada (dos de Delivery), el relleno viejo fuera de los mapas y con `noindex` sin borrar nada, y la nueva medición programada para el 10 de diciembre. Ver `docs/candados.md`, candados 71 a 74. La medición del 10 de diciembre ya se hizo (arriba).
 
 El plan original:
 
